@@ -2,8 +2,8 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import sanitize from "sanitize-html";
 import { fonts, sizes, imagePath, slugify, wordCount, type Entry, type PostInput, type Operation, type Summary } from "@/lib/blog";
-import { catalog, getCatalog, snapshot } from "@/lib/blog-content";
-import { conflict, Problem, saveJson } from "@/lib/blog-storage";
+import { catalog, snapshot } from "@/lib/blog-content";
+import { conflict, Problem, readJsonForUpdate, saveJson } from "@/lib/blog-storage";
 
 const typefaces = new RegExp(`^['"]?(?:${fonts.join("|")})['"]?$`, "i");
 const size = new RegExp(`^(?:${sizes.join("|")})px$`);
@@ -56,7 +56,7 @@ export function clean(data: PostInput) {
 export type Edit = { id?: string; version?: string; operation: Operation; post: PostInput };
 export async function edit(input: Edit) {
   const { id, version, operation, post } = input;
-  const { entries, etag } = await getCatalog();
+  const { value: entries = [], etag } = await readJsonForUpdate<Entry[]>(catalog) ?? {};
   const previous = entries.find(e => e.id === id);
   if (id && !previous) throw new Problem("Artículo no encontrado.", 404);
   if (previous && previous.draft.version !== version) throw conflict();

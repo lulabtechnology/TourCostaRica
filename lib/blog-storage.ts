@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { get, put, del, BlobPreconditionFailedError } from "@vercel/blob";
+import { get, head, put, del, BlobNotFoundError, BlobPreconditionFailedError } from "@vercel/blob";
 
 export class Problem extends Error {
   constructor(message: string, public status = 400) { super(message); }
@@ -38,6 +38,22 @@ export async function readJson<T>(key: string) {
 }
 
 export const conflict = () => new Problem("Hay una versión más reciente. Recarga la página antes de guardar.", 409);
+
+// A compressed GET can return a weak ETag. Capture the storage ETag before
+// reading uncached bytes so a concurrent change still fails the conditional PUT.
+export async function readJsonForUpdate<T>(key: string) {
+  if (local) return readJson<T>(key);
+  let etag: string;
+  try {
+    etag = (await head(key)).etag;
+  } catch (error) {
+    if (error instanceof BlobNotFoundError) return null;
+    throw error;
+  }
+  const data = await readJson<T>(key);
+  if (!etag || !data) throw conflict();
+  return { value: data.value, etag };
+}
 
 // An absent etag creates a new object. An existing etag requires a matching version.
 export async function write(key: string, bytes: Buffer | string, etag?: string, temporary = false) {
