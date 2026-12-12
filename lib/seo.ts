@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
+import { snippet } from "@/lib/search-copy";
 import { BRAND_MARK, BRAND_NAME, SHARE_IMAGE, SITE_URL, absoluteUrl, assetUrl } from "@/lib/brand";
 import { CONTACT_EMAIL, PHONE_CONTACTS, type Destination, type Locale, getDictionary } from "@/lib/content";
 
 export function pageMetadata(destination?: Destination, locale: Locale = "en"): Metadata {
-  const dictionary = getDictionary(locale);
+  const [label, description] = snippet(locale, destination);
   const suffix = destination ? `/destinations/${destination.slug}` : "";
   const path = `/${locale}${suffix}`;
-  const title = destination
-    ? `${destination.title}, Costa Rica | ${BRAND_NAME}`
-    : dictionary.seo.title;
-  const description = destination?.summary ?? dictionary.seo.description;
+  const title = destination ? `${label} | ${BRAND_NAME}` : `${BRAND_NAME} | ${label}`;
   const image = destination
     ? `/images/social/photographic/${locale === "es" ? "es/" : ""}${destination.slug}.jpg`
     : locale === "es" ? "/brand/costa-rica-travel-and-living-share-v2-es.jpg" : SHARE_IMAGE;
@@ -55,7 +53,7 @@ export function siteMetadata(locale: Locale = "en"): Metadata {
   };
 }
 
-const organizationId = `${SITE_URL}/#organization`;
+export const organizationId = `${SITE_URL}/#organization`;
 const websiteId = `${SITE_URL}/#website`;
 const country = { "@type": "Country", name: "Costa Rica" };
 
@@ -73,11 +71,13 @@ export function pageStructuredData(destination?: Destination, locale: Locale = "
       logo: { "@type": "ImageObject", url: assetUrl(BRAND_MARK), width: 512, height: 512 },
       image: assetUrl(SHARE_IMAGE),
       email: CONTACT_EMAIL,
+      knowsLanguage: ["en", "es"],
       areaServed: country,
       contactPoint: PHONE_CONTACTS.map((phone) => ({
         "@type": "ContactPoint",
         telephone: `+${phone.whatsappNumber}`,
         contactType: "customer service",
+        availableLanguage: ["en", "es"],
         url: `https://wa.me/${phone.whatsappNumber}`
       }))
     },
@@ -93,16 +93,24 @@ export function pageStructuredData(destination?: Destination, locale: Locale = "
       "@type": destination ? "WebPage" : "CollectionPage",
       "@id": `${url}#webpage`,
       url,
-      name: destination ? `${destination.title} | ${BRAND_NAME}` : dictionary.seo.title,
+      name: pageMetadata(destination, locale).openGraph?.title,
       description: destination?.summary ?? dictionary.seo.description,
       inLanguage: locale,
       isPartOf: { "@id": websiteId },
       publisher: { "@id": organizationId },
       about: destination ? { "@id": `${url}#destination` } : country,
+      ...(destination ? {
+        breadcrumb: { "@id": `${url}#breadcrumbs` },
+        hasPart: destination.sections.map((section, i) => ({
+          "@type": "WebPageElement", name: section.title, url: `${url}#guide-${i + 1}`
+        }))
+      } : {
+        mentions: dictionary.concierge.services.map((_, i) => ({ "@id": `${url}#concierge-service-${i + 1}` }))
+      }),
       mainEntity: { "@id": destination ? `${url}#destination` : `${url}#destinations` },
       primaryImageOfPage: {
         "@type": "ImageObject",
-        url: assetUrl(destination?.image ?? "/images/hero-video-poster-desktop.webp")
+        url: assetUrl(destination?.image.replace(/\.webp$/, "-wide.webp") ?? "/images/hero-video-poster-desktop.webp")
       }
     }
   ];
@@ -117,6 +125,7 @@ export function pageStructuredData(destination?: Destination, locale: Locale = "
         url,
         image: assetUrl(destination.image),
         containedInPlace: country,
+        identifier: absoluteUrl(`/en/destinations/${destination.slug}#destination`),
         includesAttraction: destination.sections
           .filter((section) => section.kind === "attractions" || section.kind === "beaches")
           .flatMap((section) => section.items.map((item) => ({
@@ -125,6 +134,7 @@ export function pageStructuredData(destination?: Destination, locale: Locale = "
       },
       {
         "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumbs`,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: BRAND_NAME, item: homeUrl },
           { "@type": "ListItem", position: 2, name: destination.title, item: url }
@@ -137,6 +147,7 @@ export function pageStructuredData(destination?: Destination, locale: Locale = "
         "@type": "ItemList",
         "@id": `${url}#destinations`,
         name: dictionary.tours.title,
+        numberOfItems: dictionary.destinations.length,
         itemListElement: dictionary.destinations.map((item, index) => ({
           "@type": "ListItem", position: index + 1,
           item: { "@type": "TouristDestination", name: item.title, url: absoluteUrl(`/${locale}/destinations/${item.slug}`), description: item.summary, image: assetUrl(item.image) }
@@ -147,7 +158,8 @@ export function pageStructuredData(destination?: Destination, locale: Locale = "
         "@id": `${url}#concierge-service-${index + 1}`,
         name: service.title.replace(/^\d+\.\s*/, ""),
         description: service.description,
-        url: `${url}#concierge`,
+        url: `${url}#concierge-service-${index + 1}`,
+        serviceType: service.title.replace(/^\d+\.\s*/, ""),
         image: assetUrl(service.image),
         areaServed: country,
         provider: { "@id": organizationId }

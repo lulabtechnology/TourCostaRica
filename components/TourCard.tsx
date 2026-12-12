@@ -23,7 +23,7 @@ export function TourCard({ locale, destination, cta, contact, details }: TourCar
       <div className="tour-card-shade" />
       <div className="tour-card-content">
         <p className="tour-eyebrow">{destination.region}</p>
-        <h3>{destination.title}</h3>
+        <h3><Link href={`/${locale}/destinations/${destination.slug}`}>{destination.title}</Link></h3>
         <p>{destination.summary}</p>
         <div className="tour-tags" aria-label={locale === "es" ? "Lo más destacado del destino" : "Destination highlights"}>
           {destination.bestFor.slice(0, 3).map((tag) => (
@@ -31,7 +31,7 @@ export function TourCard({ locale, destination, cta, contact, details }: TourCar
           ))}
         </div>
         <div className="tour-card-actions">
-          <Link className="card-link" href={`/${locale}/destinations/${destination.slug}`}>
+          <Link className="card-link" aria-label={`${details} · ${destination.title}`} href={`/${locale}/destinations/${destination.slug}`}>
             {details}
           </Link>
           <a className="card-whatsapp" href={whatsappLink(locale, destination.title)} target="_blank" rel="noreferrer">

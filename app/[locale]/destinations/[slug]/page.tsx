@@ -72,8 +72,8 @@ export default async function DestinationDetailPage({ params }: { params: Promis
             <p>{destination.summary}</p>
           </article>
 
-          {destination.sections.map((section) => (
-            <article key={section.title} className={section.items.length > 4 ? "wide-detail-card" : undefined}>
+          {destination.sections.map((section, index) => (
+            <article key={section.title} id={`guide-${index + 1}`} className={section.items.length > 4 ? "wide-detail-card" : undefined}>
               <h2>{section.title}</h2>
               <ul className="clean-list destination-info-list">
                 {section.items.map((item) => (

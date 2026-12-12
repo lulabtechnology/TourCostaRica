@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { preload } from "react-dom";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { HeroVideo } from "@/components/HeroVideo";
@@ -19,16 +19,18 @@ export function Hero({ locale, eyebrow, title, subtitle, primary, secondary }: H
     ? "/videos/costa-rica-hero.mp4"
     : undefined;
 
+  // Mutually exclusive hints keep small screens from fetching both posters.
+  preload("/images/hero-video-poster-mobile.webp", { as: "image", media: "(max-width: 760px)", fetchPriority: "high" });
+  preload("/images/hero-video-poster-desktop.webp", { as: "image", media: "(min-width: 761px)", fetchPriority: "high" });
   return (
     <section className="hero" aria-label={locale === "es" ? "Portada de Costa Rica" : "Costa Rica hero image"}>
       <picture className="hero-picture">
         <source media="(max-width: 760px)" srcSet="/images/hero-video-poster-mobile.webp" />
-        <Image
+        <img
           src="/images/hero-video-poster-desktop.webp"
           alt={locale === "es" ? "Selva tropical, costa y naturaleza de Costa Rica" : "Costa Rica rainforest, coastline and nature"}
-          fill
-          priority
-          sizes="100vw"
+          fetchPriority="high"
+          style={{ width: "100%", height: "100%" }}
           className="hero-image"
         />
       </picture>

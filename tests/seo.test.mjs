@@ -35,6 +35,12 @@ test('approved content remains byte-for-byte identical apart from media and SEO 
   assert.equal(digest, 'e5b8b8fdcef422378549ec19e6764d873f5cac109dfd7474afa2b5c506a9d18c');
 });
 
+test('HTML titles and descriptions identify the individual page even across translations', () => {
+  const pages = ['es', 'en'].flatMap(locale => [undefined, ...content.getDictionary(locale).destinations].map(d => seo.pageMetadata(d, locale)));
+  assert.equal(new Set(pages.map(p => p.title.absolute)).size, 18);
+  assert.equal(new Set(pages.map(p => p.description)).size, 18);
+  assert.equal(brand.ASSET_ORIGIN, brand.SITE_URL);
+});
 test('all pages share the correct brand, canonical domain and existing social image', async () => {
   for (const locale of ['en', 'es']) for (const destination of [undefined, ...content.getDictionary(locale).destinations]) {
     const metadata = seo.pageMetadata(destination, locale);
@@ -115,10 +121,11 @@ test('WhatsApp messages match the chosen language and keep the original English 
   assert.equal(message('es', 'Bahía Drake'), '¡Hola! Quisiera más información sobre Bahía Drake.');
 });
 
-test('sitemap indexes all 18 translated pages with reciprocal language alternatives', () => {
-  const entries = load('app/sitemap.ts').default();
-  assert.equal(entries.length, 18);
-  assert.equal(new Set(entries.map(entry => entry.url)).size, 18);
+test('sitemap includes all 18 existing pages and both blog indexes with reciprocal alternatives', () => {
+  const entries = load('lib/site-map.ts').sitemapEntries([]);
+  assert.equal(entries.length, 20);
+  assert.equal(new Set(entries.map(entry => entry.url)).size, 20);
+  assert.equal(entries.filter(e => !e.url.endsWith('/blog')).length, 18);
   for (const entry of entries) {
     assert.ok(entry.alternates.languages.en.includes('/en'));
     assert.ok(entry.alternates.languages.es.includes('/es'));

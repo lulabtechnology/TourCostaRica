@@ -8,19 +8,34 @@
     "build": "next build",
     "test": "node --test tests/seo.test.mjs",
     "start": "next start",
-    "lint": "echo \"No lint configured\""
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@tiptap/extension-image": "3.35.2",
+    "@tiptap/extension-text-align": "3.35.2",
+    "@tiptap/extension-text-style": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/react": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "next": "^15.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "@types/sanitize-html": "2.16.2",
+    "@vercel/blob": "2.9.0",
+    "lucide-react": "0.577.0",
+    "next": "15.5.29",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "sanitize-html": "2.18.2",
+    "server-only": "0.0.1",
+    "sharp": "0.35.6",
     "typescript": "^5.0.0"
   },
-  "devDependencies": {},
+  "overrides": {
+    "postcss": "^8.5.27",
+    "zod": "^4.6.6"
+  },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=20.9.0"
   }
 }

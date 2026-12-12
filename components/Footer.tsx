@@ -15,6 +15,7 @@ export function Footer({ locale, tagline, rights }: FooterProps) {
         <div>
           <Link className="footer-brand" href={`/${locale}`}>{BRAND_NAME}</Link>
           <p>{tagline}</p>
+          <Link className="footer-blog" href={`/${locale}/blog`}>Blog</Link>
         </div>
         <div className="footer-contact">
           <span>WhatsApp</span>

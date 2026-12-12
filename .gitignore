@@ -1,7 +1,9 @@
 node_modules
 .next
 out
-.env*.local
+.env*
+.blog-data/
+*.tsbuildinfo
 .vercel
 .DS_Store
 npm-debug.log*

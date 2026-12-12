@@ -8,6 +8,10 @@ Landing page de viajes y servicios concierge en Costa Rica, construida con Next.
 - `/en/destinations/[slug]` detalle de cada destino
 - `/es` y `/es/destinations/[slug]` versión completa en español; el selector de idioma conserva el destino actual
 
+- `/es/blog` y `/en/blog` con guías de destino y publicaciones
+- `/{idioma}/blog/{slug}` para cada artículo y `/{idioma}/blog/feed.xml` para RSS
+- `/admin` para la edición del blog
+
 ## Desarrollo local
 
 ```bash
@@ -23,6 +27,30 @@ Abre `http://localhost:3000/en`.
 2. En Vercel, crea un proyecto y conecta el repositorio.
 3. Vercel detectará Next.js automáticamente.
 4. El proyecto usa `npm install` y `npm run build`.
+
+## Configurar el blog
+
+En Vercel conecta un almacén Blob **privado** al proyecto. El SDK usa `BLOB_STORE_ID`
+y la identidad OIDC de Vercel. Guarda `BLOG_ADMIN_HASH` como secreto de producción.
+El acceso corresponde al correo de contacto del sitio, sin distinguir mayúsculas.
+Durante la rotación genera un verificador nuevo mediante scrypt con una sal aleatoria
+de 16 bytes en hexadecimal como texto, N=32768, r=8, p=3 y salida de 64 bytes en
+hexadecimal. El formato es `s1:<sal>:<resultado>`. Vuelve a desplegar para aplicar
+la rotación e invalidar las sesiones anteriores. No guardes credenciales en Git.
+
+Para pruebas sin servicios externos usa `BLOG_LOCAL=1` y un verificador de prueba
+en `.env.local`. El servidor guarda los datos en `.blog-data` en ese modo. La
+opción local está desactivada en Vercel. Nunca mezcles datos de prueba y de producción.
+`npm test` comprueba las rutas, los datos estructurados y las traducciones.
+Para probar el ciclo editorial usa una instancia local de prueba en el puerto 3978 y
+ejecuta `node --test tests/editor-integration.mjs` con `BLOG_TEST_PASSWORD` definido
+solo para esa prueba. El test genera entradas locales.
+
+El índice `journal/catalog-v1.json` contiene referencias separadas a la última
+edición y a la versión publicada. El servidor comprueba el ETag antes de modificar
+el índice. Las versiones y fotos se conservan en el almacén. Archivar retira la
+publicación y permite restaurarla a borradores. Las sesiones caducan en ocho
+horas. La copia del repositorio no incluye los datos de Blob ni los secretos.
 
 ## Contacto
 

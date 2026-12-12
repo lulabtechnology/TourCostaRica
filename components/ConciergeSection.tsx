@@ -27,7 +27,7 @@ export function ConciergeSection({ locale, content }: ConciergeSectionProps) {
         </div>
 
         {content.services.map((service, index) => (
-          <article className={`concierge-service ${index % 2 ? "is-reversed" : ""}`} key={service.title}>
+          <article id={`concierge-service-${index + 1}`} className={`concierge-service ${index % 2 ? "is-reversed" : ""}`} key={service.title}>
             <div className="concierge-service-media">
               <Image
                 src={service.image}

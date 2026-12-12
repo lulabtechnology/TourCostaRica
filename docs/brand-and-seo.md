@@ -47,17 +47,19 @@ Las rutas `/en` conservan íntegramente el contenido inglés aprobado. Las rutas
 `/es` incluyen una traducción completa de portada, servicios, ocho destinos,
 preguntas y mensajes de WhatsApp. El selector EN/ES conserva el destino actual.
 Cada idioma tiene canonical propio, HTML lang correcto y hreflang recíproco,
-con inglés como x-default. Las 18 páginas aparecen en el sitemap. También hay
+con inglés como x-default. El sitemap incorpora las 18 páginas, los dos índices
+del blog y los artículos publicados. Solo los índices enlazan variantes de
+idioma del blog, ya que cada artículo se publica en un idioma. También hay
 tarjetas sociales y datos estructurados en el idioma de cada página.
 
 Estas medidas facilitan rastreo e identificación de la marca. No garantizan
 posiciones ni menciones en respuestas de IA; `llms.txt` es un índice auxiliar.
 
-Las tarjetas sociales y los assets de datos estructurados usan el host público
-estable de Vercel como CDN. De este modo se pueden descargar incluso antes de
-conectar el dominio nuevo. Los enlaces canónicos, la entidad y el sitemap usan
-siempre el dominio de la marca. La conexión DNS y el certificado deben estar
-operativos para visitar la web a través del dominio nuevo.
+Las tarjetas sociales, las imágenes del marcado estructurado, los enlaces
+canónicos y el sitemap usan el dominio de la marca. La raíz lleva a la
+portada inglesa mediante una redirección permanente. Tanto www como el
+alias público de producción de Vercel conservan la ruta al redirigir al
+dominio principal. Las vistas previas de Vercel conservan sus URL propias.
 Las vistas previas guardadas por aplicaciones externas pueden tardar en
 actualizarse después de publicar. El sitio no controla esa caché.
 

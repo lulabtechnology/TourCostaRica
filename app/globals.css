@@ -885,6 +885,28 @@ img {
   color: rgba(250, 247, 240, 0.72);
 }
 
+.mobile-blog { display: none; }
+.footer-blog { display: inline-block; margin-top: 10px; font-weight: 700; color: var(--sand); }
+.nav-links a[aria-current] { text-underline-offset: 6px; text-decoration: underline; }
+[id] { scroll-margin-top: 112px; }
+@media (max-width: 1080px) {
+  .nav-links { gap: 16px; font-size: .86rem; }
+}
+@media (min-width: 901px) and (max-width: 990px) {
+  .site-header { gap: 14px; padding-inline: 12px; }
+  .site-header .nav-links { gap: 12px; font-size: .83rem; }
+  .site-header .brand-text { font-size: .76rem; }
+  .site-header .language-switch, .site-header .header-whatsapp { padding-inline: 12px; }
+}
+@media (max-width: 900px) {
+  .site-header .nav-links { display: none; }
+  .mobile-blog { display: inline-flex; padding: 10px 4px; font-size: .9rem; font-weight: 700; }
+}
+@media (max-width: 385px) {
+  .site-header { gap: 4px; }
+  .site-header .header-actions { gap: 5px; }
+  .site-header .language-switch, .site-header .header-whatsapp { padding-inline: 9px; font-size: .79rem; }
+}
 @media (max-width: 1120px) {
   .tour-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

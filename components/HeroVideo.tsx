@@ -14,9 +14,13 @@ export function HeroVideo({ src, locale }: { src: string; locale: Locale }) {
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
     const update = () => setEnabled(!motion.matches && !connection?.saveData);
-    update();
+    if (document.readyState === "complete") update();
+    else window.addEventListener("load", update, { once: true });
     motion.addEventListener("change", update);
-    return () => motion.removeEventListener("change", update);
+    return () => {
+      window.removeEventListener("load", update);
+      motion.removeEventListener("change", update);
+    };
   }, []);
 
   useEffect(() => {

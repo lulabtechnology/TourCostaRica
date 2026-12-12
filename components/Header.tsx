@@ -13,11 +13,12 @@ type HeaderProps = {
     whatsapp: string;
   };
   currentSlug?: string;
+  blog?: boolean;
 };
 
-export function Header({ locale, labels, currentSlug }: HeaderProps) {
+export function Header({ locale, labels, currentSlug, blog }: HeaderProps) {
   const otherLocale = locale === "en" ? "es" : "en";
-  const languageHref = currentSlug ? `/${otherLocale}/destinations/${currentSlug}` : `/${otherLocale}`;
+  const languageHref = blog ? `/${otherLocale}/blog` : currentSlug ? `/${otherLocale}/destinations/${currentSlug}` : `/${otherLocale}`;
 
   return (
     <header className="site-header">
@@ -29,10 +30,12 @@ export function Header({ locale, labels, currentSlug }: HeaderProps) {
         <Link href={`/${locale}`}>{labels.home}</Link>
         <Link href={`/${locale}#destinations`}>{labels.tours}</Link>
         <Link href={`/${locale}#concierge`}>{labels.concierge}</Link>
+        <Link href={`/${locale}/blog`} aria-current={blog ? "page" : undefined}>Blog</Link>
         <a href={CONTACT_LINK}>{labels.contact}</a>
       </nav>
 
       <div className="header-actions">
+        <Link className="mobile-blog" href={`/${locale}/blog`}>Blog</Link>
         <Link className="language-switch" href={languageHref} hrefLang={otherLocale} lang={otherLocale} aria-label={otherLocale === "es" ? "Versión en español" : "English version"}>
           {otherLocale.toUpperCase()}
         </Link>
