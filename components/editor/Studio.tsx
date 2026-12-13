@@ -34,6 +34,8 @@ export function Studio() {
   const coverPicker = useRef<HTMLInputElement>(null);
   const post = work?.post;
   const entry = work?.entry;
+  const language = post?.locale === "en" ? "inglés" : "español";
+  const otherLanguage = post?.locale === "en" ? "español" : "inglés";
 
   const report = useCallback((err: unknown) => {
     if (err instanceof RequestError && err.status === 401) { setSigned(false); setPreview(null); }
@@ -115,7 +117,7 @@ export function Studio() {
     const descriptions = {
       archive: "¿Archivar este artículo? Se retirará del sitio y podrás restaurarlo como borrador.",
       unpublish: "¿Retirar la publicación y conservar el borrador?",
-      publish: target?.live ? "¿Actualizar el artículo público con estos cambios?" : "¿Publicar el artículo en el blog?",
+      publish: target?.live ? `¿Actualizar la versión en ${language} del artículo?` : `¿Publicar este artículo en el blog en ${language}?`,
       draft: "", preview: "", restore: ""
     };
     if (descriptions[operation] && !window.confirm(descriptions[operation])) return;
@@ -155,6 +157,13 @@ export function Studio() {
   </main>;
 
   const active = entries.filter(row => !row.archived);
+  const otherVersions = active.filter(row => row.id !== entry?.id && row.draft.locale !== post?.locale);
+  const linked = entry?.draft.published && otherVersions.find(row =>
+    row.draft.translationOf === entry.draft.slug || row.live?.translationOf === entry.draft.slug);
+  const taken = new Set(active.filter(row => row.id !== entry?.id && row.draft.locale === post?.locale)
+    .flatMap(row => [row.draft.translationOf, row.live?.translationOf]));
+  const originals = otherVersions.filter(row => row.live && !row.live.translationOf
+    && !row.draft.translationOf && !taken.has(row.live.slug));
   const displayed = entries.filter(row => {
     if (filter === "Archivados" ? !row.archived : row.archived) return false;
     if (filter === "Publicados" && !row.live) return false;
@@ -215,17 +224,32 @@ export function Studio() {
         </div>
         <div className="feedback">{message}</div>
         <div className="editor-grid">
-          <section className="paper" inert={saving}>
+          <section className="paper" inert={saving} lang={post.locale}>
             <textarea rows={1} maxLength={155} value={post.title} aria-label="Título del artículo" placeholder="Título del artículo" className="headline-input"
               disabled={busy} onChange={e => modify({ title: e.target.value })} />
-            <RichText html={post.html} onChange={html => modify({ html })} onBusy={setBusy} onError={report} />
+            <RichText key={entry?.id || "new"} html={post.html} onChange={html => modify({ html })} onBusy={setBusy} onError={report} />
             <div className="word-count">{wordCount(post.html.replace(/<[^>]+>/g, " "))} palabras</div>
           </section>
           <aside className="settings">
             <h2>Detalles</h2>
-            <label>Idioma del artículo<select disabled={busy || !!entry?.draft.published} value={post.locale} onChange={e => modify({locale: e.target.value as "es"|"en"})}>
+            <label>Idioma del artículo<select disabled={busy || !!entry?.draft.published} value={post.locale} onChange={e => modify({locale: e.target.value as "es"|"en", translationOf: ""})}>
               <option value="es">Español</option><option value="en">English</option>
-            </select></label>
+            </select>
+              <small>Solo aparecerá en el blog en {language}.</small>
+            </label>
+            {linked ? <div className="translation-note">
+              Versión en {otherLanguage}
+              <button disabled={busy || dirty} onClick={() => editEntry(linked)}>{linked.draft.title} <ArrowRight size={14}/></button>
+              {dirty && <small>Guarda los cambios antes de abrir la otra versión.</small>}
+            </div> : <label>Traducción de
+              <select value={post.translationOf || ""} disabled={busy} onChange={e => modify({translationOf: e.target.value})}>
+                <option value="">Artículo independiente</option>
+                {post.translationOf && !originals.some(row => row.live?.slug === post.translationOf) &&
+                  <option value={post.translationOf}>{post.translationOf} (sin publicar)</option>}
+                {originals.map(row => <option key={row.id} value={row.live!.slug}>{row.live!.title}</option>)}
+              </select>
+              <small>Si traduces una guía, elige el original en {otherLanguage}. El selector de idioma conectará ambas versiones cuando estén publicadas.</small>
+            </label>}
             <label>Dirección del artículo<div className="slug-prefix">/{post.locale}/blog/</div>
               <input disabled={busy || !!entry?.draft.published} placeholder={slugify(post.title) || "titulo-del-articulo"} value={post.slug} maxLength={86} onChange={e => modify({slug:e.target.value})} onBlur={e => { if (e.target.value !== slugify(e.target.value)) modify({ slug: slugify(e.target.value) }); }} />
             </label>

@@ -14,11 +14,14 @@ type HeaderProps = {
   };
   currentSlug?: string;
   blog?: boolean;
+  translatedSlug?: string;
 };
 
-export function Header({ locale, labels, currentSlug, blog }: HeaderProps) {
+export function Header({ locale, labels, currentSlug, blog, translatedSlug }: HeaderProps) {
   const otherLocale = locale === "en" ? "es" : "en";
-  const languageHref = blog ? `/${otherLocale}/blog` : currentSlug ? `/${otherLocale}/destinations/${currentSlug}` : `/${otherLocale}`;
+  const languageHref = blog
+    ? `/${otherLocale}/blog` + (translatedSlug ? "/" + translatedSlug : "")
+    : currentSlug ? `/${otherLocale}/destinations/${currentSlug}` : `/${otherLocale}`;
 
   return (
     <header className="site-header">

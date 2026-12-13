@@ -65,7 +65,7 @@ test("Authenticated editing, private photos, preview, publish, revise, archive a
   assert.ok(!(await fetchPage("/sitemap.xml")).includes(slug));
   await expectJSON(await request(posts,{operation:"draft",post:input}),409);
   const live=await mutate("publish",draft);
-  for(const url of [path,"/es/blog","/en/blog","/sitemap.xml","/llms.txt","/es/blog/feed.xml"]){
+  for(const url of [path,"/es/blog","/sitemap.xml","/llms.txt","/es/blog/feed.xml"]){
     const text=await fetchPage(url);
     assert.ok(text.includes(slug),url);
     if(url===path) {
@@ -73,6 +73,31 @@ test("Authenticated editing, private photos, preview, publish, revise, archive a
       assert.match(text,/Primer párrafo.*Catarata.*Texto central.*Agua.*Fin/s);
     }
   }
+  for(const url of ["/en/blog", "/en/blog/feed.xml"]) assert.ok(!(await fetchPage(url)).includes(slug));
+  await fetchPage("/en/blog/"+slug,404);
+  const english={...input,locale:"en",title:"Arenal travel guide",slug:"english-"+slug,translationOf:slug,
+    excerpt:"Plan your week",html:"<p>Discover Arenal</p>"};
+  const translation=await mutate("draft",undefined,english);
+  const englishPath="/en/blog/"+english.slug;
+  assert.ok(!(await fetchPage(path)).includes(englishPath));
+  const translated=await mutate("publish",translation,english);
+  await expectJSON(await request(posts,{operation:"publish",post:{...english,slug:"duplicate-"+slug}}),409);
+  for(const [language,other,expected,excluded] of [["en","es",englishPath,path],["es","en",path,englishPath]]){
+    for(const suffix of ["","/feed.xml"]){
+      const index=await fetchPage("/"+language+"/blog"+suffix);
+      assert.ok(index.includes(expected) && !index.includes(excluded));
+    }
+    const story=await fetchPage(expected);
+    assert.ok(story.includes('href="'+excluded+'"'));
+    assert.match(story,new RegExp('hrefLang="'+other+'"[^>]*href="https://costaricatravelandliving.com'+excluded+'"',"i"));
+    const alternate=await fetch(origin+excluded.replace("/"+other+"/","/"+language+"/"),{redirect:"manual"});
+    assert.equal(alternate.status,307);
+    assert.equal(new URL(alternate.headers.get("location"),origin).pathname,expected);
+  }
+  await mutate("unpublish",translated,english);
+  assert.ok(!(await fetchPage(path)).includes(englishPath));
+  assert.ok(!(await fetchPage("/sitemap.xml")).includes(englishPath));
+  await fetchPage(englishPath,404);
   assert.equal((await fetch(origin+images[0])).status,200);
   await expectJSON(await request(posts,{operation:"draft",post:input,id:draft.id,version:draft.draft.version}),409);
   const revision=await mutate("draft",live,{...input,title:"NUEVO BORRADOR"});

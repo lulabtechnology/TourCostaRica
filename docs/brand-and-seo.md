@@ -48,9 +48,11 @@ Las rutas `/en` conservan íntegramente el contenido inglés aprobado. Las rutas
 preguntas y mensajes de WhatsApp. El selector EN/ES conserva el destino actual.
 Cada idioma tiene canonical propio, HTML lang correcto y hreflang recíproco,
 con inglés como x-default. El sitemap incorpora las 18 páginas, los dos índices
-del blog y los artículos publicados. Solo los índices enlazan variantes de
-idioma del blog, ya que cada artículo se publica en un idioma. También hay
-tarjetas sociales y datos estructurados en el idioma de cada página.
+del blog y los artículos publicados. Los índices, las recomendaciones y los
+canales RSS solo muestran artículos en el idioma seleccionado. Al publicar
+una traducción vinculada, el selector de idioma, las etiquetas hreflang y el
+sitemap enlazan ambas versiones. Si se retira una, el selector de la otra
+vuelve a llevar al índice del idioma elegido.
 
 Estas medidas facilitan rastreo e identificación de la marca. No garantizan
 posiciones ni menciones en respuestas de IA; `llms.txt` es un índice auxiliar.

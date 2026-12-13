@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/brand";
 import { getDictionary, type Locale } from "@/lib/content";
-import { type Article, type Summary, articlePath, blogCopy, shortDate } from "@/lib/blog";
+import { type Article, type Summary, articlePath, blogCopy, shortDate, storiesIn } from "@/lib/blog";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -24,7 +24,6 @@ function Stories({ locale, posts, title }: { locale: Locale; posts: Summary[]; t
 export function JournalIndex({ locale, posts }: {locale: Locale; posts: Summary[]}) {
   const dictionary = getDictionary(locale);
   const copy = blogCopy[locale];
-  const ordered = [...posts.filter(p => p.locale === locale), ...posts.filter(p => p.locale !== locale)];
   return <div className="journal">
     <Header locale={locale} labels={dictionary.nav} blog />
     <main>
@@ -39,7 +38,7 @@ export function JournalIndex({ locale, posts }: {locale: Locale; posts: Summary[
           <p className="journal-lead">{copy.intro}</p>
         </div>
       </section>
-      <Stories posts={ordered} locale={locale} title={copy.stories} />
+      <Stories posts={storiesIn(posts, locale)} locale={locale} title={copy.stories} />
       <section className="journal-section page-shell">
         <h2>{copy.guides}</h2>
         <div className="guide-grid">{dictionary.destinations.map(d =>
@@ -56,12 +55,12 @@ export function JournalIndex({ locale, posts }: {locale: Locale; posts: Summary[
 }
 
 // The editor previews the same component and server-sanitized HTML as the public page.
-export function JournalArticle({ post, related = [] }: {post: Article; related?: Summary[]}) {
+export function JournalArticle({ post, related = [], translatedSlug }: {post: Article; related?: Summary[]; translatedSlug?: string}) {
   const { locale } = post;
   const dictionary = getDictionary(locale);
   const copy = blogCopy[locale];
   return <div className="journal" lang={locale}>
-    <Header locale={locale} labels={dictionary.nav} blog />
+    <Header locale={locale} labels={dictionary.nav} blog translatedSlug={translatedSlug} />
     <main>
       <article>
         <header className="journal-hero article-hero">

@@ -4,6 +4,8 @@ export type PostInput = {
   title: string;
   slug: string;
   locale: Locale;
+  // The original's permanent slug in the opposite language, stored on the translation.
+  translationOf?: string;
   excerpt: string;
   author: string;
   cover: string;
@@ -32,6 +34,24 @@ export function slugify(value: string) {
 }
 export function articlePath(post: Pick<PostInput, "locale" | "slug">) {
   return `/${post.locale}/blog/${post.slug}`;
+}
+export function storiesIn(posts: Summary[], locale: Locale) {
+  return posts.filter(post => post.locale === locale);
+}
+
+// Only the current public versions participate. Unpublishing either side removes both links.
+export function translations(posts: Summary[]) {
+  const byPath = new Map(posts.map(post => [articlePath(post), post]));
+  const pairs = new Map<string, Summary>();
+  for (const post of posts) {
+    if (!post.translationOf) continue;
+    const locale = post.locale === "en" ? "es" : "en";
+    const source = byPath.get(articlePath({ locale, slug: post.translationOf }));
+    if (!source || source.translationOf) continue;
+    pairs.set(articlePath(source), post);
+    pairs.set(articlePath(post), source);
+  }
+  return pairs;
 }
 export function shortDate(date: string, locale: Locale) {
   return new Intl.DateTimeFormat(locale === "es" ? "es-CR" : "en-US", {

@@ -2,12 +2,13 @@ import { BRAND_NAME, absoluteUrl } from "@/lib/brand";
 import { CONTACT_EMAIL, PHONE_CONTACTS, getDictionary } from "@/lib/content";
 
 import { published } from "@/lib/blog-content";
-import { articlePath } from "@/lib/blog";
+import { articlePath, storiesIn, type Summary } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const posts = await published();
+  const storyLink = (post: Summary) => `- [${post.title.replace(/[\r\n\[\]]/g, " ")}](${absoluteUrl(articlePath(post))}) (${post.locale})`;
   const dictionary = getDictionary("en");
   const lines = [
     `# ${BRAND_NAME}`,
@@ -34,10 +35,13 @@ export async function GET() {
     "",
     ...getDictionary("es").concierge.services.map((service, i) => `- [${service.title}](${absoluteUrl("/es#concierge-service-" + (i+1))}): ${service.description}`),
     "",
-    "## Blog",
+    "## Blog in English",
     `- [Travel journal](${absoluteUrl("/en/blog")})`,
+    ...storiesIn(posts, "en").map(storyLink),
+    "",
+    "## Blog en español",
     `- [Diario de viaje](${absoluteUrl("/es/blog")})`,
-    ...posts.map(post => `- [${post.title.replace(/[\r\n\[\]]/g, " ")}](${absoluteUrl(articlePath(post))}) (${post.locale})`),
+    ...storiesIn(posts, "es").map(storyLink),
     "",
     `- [Sitemap](${absoluteUrl("/sitemap.xml")})`
   ];

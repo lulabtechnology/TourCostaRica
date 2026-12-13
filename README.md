@@ -30,6 +30,13 @@ Abre `http://localhost:3000/en`.
 
 ## Configurar el blog
 
+Cada artículo aparece solo en el idioma que elijas. Para añadir la otra
+versión, publica el original y crea una segunda entrada. En **Idioma del
+artículo** elige el otro idioma y en **Traducción de** selecciona el original.
+Traduce el título, el resumen, el texto y las descripciones de las fotos.
+Usa los enlaces internos del idioma elegido. Al publicar la segunda entrada,
+el selector de idioma conectará las dos versiones.
+
 En Vercel conecta un almacén Blob **privado** al proyecto. El SDK usa `BLOB_STORE_ID`
 y la identidad OIDC de Vercel. Guarda `BLOG_ADMIN_HASH` como secreto de producción.
 El acceso corresponde al correo de contacto del sitio, sin distinguir mayúsculas.

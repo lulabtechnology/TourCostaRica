@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { BRAND_NAME, SHARE_IMAGE, SITE_URL, absoluteUrl } from "@/lib/brand";
 import { type Locale } from "@/lib/content";
 import { articlePath, blogCopy, type Article, type Summary } from "@/lib/blog";
-import { languages } from "@/lib/site-map";
+import { articleLanguages, languages } from "@/lib/site-map";
 import { organizationId } from "@/lib/seo";
 
-export function blogMetadata(locale: Locale, post?: Article): Metadata {
+export function blogMetadata(locale: Locale, post?: Article, translation?: Summary): Metadata {
   const copy = blogCopy[locale];
   const title = `${post?.title || copy.title} | ${BRAND_NAME}`;
   const path = post ? articlePath(post) : `/${locale}/blog`;
@@ -17,6 +17,7 @@ export function blogMetadata(locale: Locale, post?: Article): Metadata {
     alternates: {
       canonical: url,
       ...(!post && { languages: languages("/blog") }),
+      ...(post && translation && { languages: articleLanguages(post, translation) }),
       types: { "application/rss+xml": absoluteUrl(`/${locale}/blog/feed.xml`) }
     },
     openGraph: {

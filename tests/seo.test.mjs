@@ -132,6 +132,39 @@ test('sitemap includes all 18 existing pages and both blog indexes with reciproc
   }
 });
 
+test('blog indexes, related stories, metadata and sitemap keep the selected language', () => {
+  const { storiesIn, translations, articlePath } = load('lib/blog.ts');
+  const { blogMetadata, blogGraph } = load('lib/blog-seo.ts');
+  const { sitemapEntries } = load('lib/site-map.ts');
+  const es = { locale:'es', slug:'dos-costas', title:'Dos costas', excerpt:'Explora', images:[], published:'2026-01-01' };
+  const en = { ...es, locale:'en', slug:'two-coasts', title:'Two coasts', excerpt:'Explore', translationOf:es.slug };
+  const solo = { ...es, slug:'sin-pareja' };
+  const posts = [es, en, solo];
+  const pairs = translations(posts);
+  assert.equal(pairs.get(articlePath(es)),en);
+  assert.equal(pairs.get(articlePath(en)),es);
+  assert.equal(translations([en]).size,0);
+  assert.equal(translations([solo,{ ...en, slug:solo.slug, translationOf:undefined }]).size,0);
+  assert.equal(storiesIn([es, solo], 'en').length,0);
+  const entries = sitemapEntries(posts);
+  for (const p of [es,en]) {
+    const expected = storiesIn(posts, p.locale);
+    const list = blogGraph(p.locale,posts)['@graph'].find(t=>t['@type']==='Blog').blogPost;
+    assert.equal(expected.length, p===en ? 1 : 2);
+    assert.equal(list.length,expected.length);
+    assert.ok(list.every(item=>item.url.includes('/'+p.locale+'/blog/')));
+    const meta = blogMetadata(p.locale,p,pairs.get(articlePath(p)));
+    assert.equal(meta.alternates.canonical, brand.SITE_URL+articlePath(p));
+    const sitemap = entries.find(row=>row.url===meta.alternates.canonical);
+    for (const [lang,target] of [['en',en],['es',es],['x-default',en]]) {
+      assert.equal(meta.alternates.languages[lang],brand.SITE_URL+articlePath(target));
+      assert.equal(sitemap.alternates.languages[lang],meta.alternates.languages[lang]);
+    }
+  }
+  assert.equal(entries.find(row=>row.url.endsWith(articlePath(solo))).alternates,undefined);
+  assert.equal(blogMetadata('es',solo).alternates.languages,undefined);
+});
+
 test('all destination and responsive hero assets exist and the brand emblem has transparency', async () => {
   for (const destination of content.getDictionary('en').destinations) {
     assert.ok(fs.existsSync(path.join('public', destination.image)));

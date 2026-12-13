@@ -15,6 +15,8 @@ export function clean(data: PostInput) {
   }
   const title = field(data.title, 155);
   const slug = slugify(field(data.slug, 100) || title);
+  const translationOf = field(data.translationOf ?? "", 86);
+  if (translationOf && slugify(translationOf) !== translationOf) throw new Problem("Traducción no válida.");
   const cover = field(data.cover, 100);
   if (cover && !imagePath.test(cover)) throw new Problem("Portada no válida.");
   const images = new Set<string>(cover ? [cover] : []);
@@ -48,6 +50,7 @@ export function clean(data: PostInput) {
   if (images.size > 60) throw new Problem("Máximo de 60 imágenes por artículo.");
   return {
     title, locale: data.locale, slug, html, cover, coverAlt: field(data.coverAlt, 240), text,
+    ...(translationOf && { translationOf }),
     author: field(data.author, 100), excerpt: field(data.excerpt, 240), images: [...images],
     minutes: Math.max(1, Math.ceil(wordCount(text) / 210))
   };
@@ -70,6 +73,18 @@ export async function edit(input: Edit) {
     }
     if (entries.some(e => e.id !== id && e.draft.slug === fields.slug && e.draft.locale === fields.locale)) {
       throw new Problem("Ya existe esa dirección en este idioma. Elige otra.", 409);
+    }
+    if (fields.translationOf) {
+      const other = entries.filter(row => row.id !== id && !row.archived)
+        .flatMap(row => row.live ? [row.live, row.draft] : [row.draft]);
+      const source = other.find(p => p.locale !== fields.locale && p.slug === fields.translationOf && p.published);
+      const linked = other.some(p => p.locale === fields.locale
+        ? p.translationOf === fields.translationOf
+        : p.translationOf === fields.slug || (p.slug === fields.translationOf && p.translationOf));
+      if (linked) throw new Problem("Uno de los artículos ya tiene una traducción vinculada.", 409);
+      if (!source && previous?.draft.translationOf !== fields.translationOf) {
+        throw new Problem("Selecciona un artículo publicado en el otro idioma.");
+      }
     }
     const now = new Date().toISOString();
     const draft: Summary = { ...fields, version: randomUUID(), updated: now, published: previous?.draft.published };

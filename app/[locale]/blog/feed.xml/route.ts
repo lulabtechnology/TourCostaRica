@@ -1,13 +1,13 @@
 import { absoluteUrl, BRAND_NAME } from "@/lib/brand";
 import { published } from "@/lib/blog-content";
-import { articlePath, blogCopy } from "@/lib/blog";
+import { articlePath, blogCopy, storiesIn } from "@/lib/blog";
 
 export const dynamic = "force-dynamic";
 const escape = (value: string) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 export async function GET(_: Request, { params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (locale !== "en" && locale !== "es") return new Response(null, { status: 404 });
-  const posts = (await published()).filter(p => p.locale === locale).slice(0, 30);
+  const posts = storiesIn(await published(), locale).slice(0, 30);
   const url = absoluteUrl(`/${locale}/blog`);
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
