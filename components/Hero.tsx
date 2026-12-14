@@ -1,6 +1,7 @@
 import { preload } from "react-dom";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { Copy } from "@/components/Copy";
 import { HeroVideo } from "@/components/HeroVideo";
 import { Locale, whatsappLink } from "@/lib/content";
 
@@ -38,8 +39,8 @@ export function Hero({ locale, eyebrow, title, subtitle, primary, secondary }: H
       <div className="hero-overlay" />
       <div className="hero-content page-shell">
         <p className="eyebrow light">{eyebrow}</p>
-        <h1>{title}</h1>
-        <p className="hero-subtitle">{subtitle}</p>
+        <h1>{title.replace(/(pura) (vida)/i, "$1\u00a0$2")}</h1>
+        <Copy className="hero-subtitle">{subtitle}</Copy>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#destinations">{primary}</a>
           <a className="btn btn-ghost" href={whatsappLink(locale)} target="_blank" rel="noreferrer">

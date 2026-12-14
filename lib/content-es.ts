@@ -1,19 +1,21 @@
 import type { Destination, Dictionary } from "@/lib/content";
 
-const generalQuestions = [
-  "¿Cuántos días te quedarás?",
-  "¿Viajas con niños, en pareja o por tu cuenta?",
-  "¿Qué presupuesto prefieres: económico, intermedio o de lujo?"
-];
-const planningTitle = "¿Necesitas ayuda para planificar tu itinerario? Responde estas preguntas y nuestros expertos en Costa Rica crearán las experiencias locales ideales para las vacaciones de tus sueños.";
-const generalPlanning = () => [{ title: planningTitle, questions: [...generalQuestions] }];
+const generalPlanning = () => ({
+  title: "Diseñemos tu itinerario",
+  body: "Envíanos tus respuestas por correo o WhatsApp. Te propondremos una ruta y experiencias locales que encajen con tus planes.",
+  questions: [
+    "¿Cuántos días estarás en Costa Rica?",
+    "¿Con quién viajarás?",
+    "¿Qué presupuesto tienes previsto para el viaje?"
+  ]
+});
 type DestinationCopy = Omit<Destination, "slug" | "image">;
 
 const destinations: Record<string, DestinationCopy> = {
   arenal: {
     title: "Arenal",
     region: "Norte de Costa Rica",
-    summary: "La zona del volcán Arenal es el destino por excelencia para combinar aventura y descanso en el norte de Costa Rica. Desde recorrer antiguos campos de lava hasta relajarte en ríos de aguas termales naturales, estas son las mejores actividades y los lugares que no puedes perderte.",
+    summary: "Recorre los senderos entre antiguas coladas de lava al pie del volcán Arenal. Después de un día en el bosque, relájate en las aguas termales de La Fortuna.",
     bestFor: ["Parque Nacional Volcán Arenal", "Parque de Puentes Colgantes Mistico Arenal", "Catarata La Fortuna"],
     sections: [
       { title: "Atracciones que no te puedes perder", kind: "attractions", items: [
@@ -30,12 +32,12 @@ const destinations: Record<string, DestinationCopy> = {
         { name: "Caminatas nocturnas por la selva", description: "Explora la selva al caer la noche junto a un guía para observar ranas de ojos rojos, tarántulas y aves dormidas." }
       ] }
     ],
-    planningBlocks: [{ title: "¿Necesitas ayuda para planificar tu itinerario? Responde estas preguntas y nuestros expertos en Costa Rica organizarán las experiencias locales ideales para las vacaciones de tus sueños.", questions: [...generalQuestions] }]
+    planningBlocks: [generalPlanning()]
   },
   guanacaste: {
     title: "Guanacaste",
     region: "Costa del Pacífico norte",
-    summary: "La provincia de Guanacaste se encuentra en la costa del Pacífico norte de Costa Rica y es famosa por sus espectaculares playas tropicales, su clima soleado, su variada fauna y su rica herencia cultural. Tanto si buscas surf y naturaleza como descanso de lujo, estos son los mejores lugares y actividades de la provincia.",
+    summary: "En el Pacífico norte, puedes surfear en Tamarindo o nadar en las aguas claras de Playa Conchal. Tierra adentro te esperan los paisajes volcánicos de Rincón de la Vieja.",
     bestFor: ["Nosara", "Las Catalinas", "Playa Flamingo"],
     sections: [
       { title: "Los lugares mejor valorados para visitar en Guanacaste", kind: "attractions", items: [
@@ -58,11 +60,11 @@ const destinations: Record<string, DestinationCopy> = {
         { name: "Tours en cuatrimoto y vehículos todoterreno", description: "Recorre escarpados senderos de selva y caminos escondidos para descubrir playas apartadas." },
         { name: "Tirolinas de primer nivel", description: "Vuela sobre las copas de los árboles y los cañones mientras disfrutas de amplias vistas de la costa del Pacífico." }
       ] }
-    ], planningBlocks: generalPlanning()
+    ], planningBlocks: [generalPlanning()]
   },
   "manuel-antonio": {
     title: "Manuel Antonio", region: "Costa del Pacífico central",
-    summary: "Manuel Antonio combina a la perfección una exuberante selva tropical con playas vírgenes del Pacífico. Es uno de los destinos más populares de Costa Rica por la increíble oportunidad de observar fauna silvestre junto al mar.",
+    summary: "En Manuel Antonio, los senderos del bosque tropical desembocan en playas del Pacífico. De camino al mar, busca monos y perezosos entre las ramas.",
     bestFor: ["Parque Nacional Manuel Antonio", "Playa Manuel Antonio", "Playa Espadilla"],
     sections: [
       { title: "Atracciones que no te puedes perder", kind: "attractions", items: [
@@ -78,11 +80,11 @@ const destinations: Record<string, DestinationCopy> = {
         { name: "Caminatas nocturnas guiadas", description: "Explora la selva tropical al anochecer con un guía naturalista para encontrar animales nocturnos como ranas de ojos rojos y tarántulas." },
         { name: "Parasailing y motos acuáticas", description: "Elévate sobre la playa Espadilla para contemplar toda la costa y el parque nacional a vista de pájaro." }
       ] }
-    ], planningBlocks: generalPlanning()
+    ], planningBlocks: [generalPlanning()]
   },
   uvita: {
     title: "Uvita", region: "Costa del Pacífico sur",
-    summary: "Uvita es un espectacular destino de ecoturismo y aventura en la costa del Pacífico sur de Costa Rica. Famoso por su costa agreste, su abundante vida marina y sus verdes montañas que se encuentran con el mar, ofrece un ambiente más tranquilo que otras localidades costeras.",
+    summary: "Con la marea baja, frente a Uvita aparece un banco de arena en forma de cola de ballena. Visita el Parque Nacional Marino Ballena o dedica la tarde a explorar las cataratas cercanas.",
     bestFor: ["Parque Nacional Marino Ballena", "Catarata Uvita", "Playa Hermosa"],
     sections: [
       { title: "Atracciones que no te puedes perder", kind: "attractions", items: [
@@ -98,21 +100,17 @@ const destinations: Record<string, DestinationCopy> = {
         { name: "Kayak por las cuevas marinas de playa Ventanas", description: "Rema durante la marea baja por impresionantes cuevas marinas esculpidas en los acantilados." }
       ] }
     ], planningBlocks: [
-      { title: "Para ayudarte a organizar tu estancia en Uvita, cuéntanos:", questions: [
-        "¿Vas a alquilar un vehículo 4x4? ¡Es necesario para acceder a muchos hoteles de montaña y cataratas de la zona!",
-        "¿Quieres que tu viaje coincida con las temporadas de migración de las ballenas jorobadas?",
+      { title: "Tu estancia en Uvita", questions: [
+        "¿Vas a alquilar un vehículo 4x4? Para llegar a algunos hoteles de montaña y cataratas se necesita uno.",
+        "¿Te gustaría viajar en temporada de ballenas jorobadas?",
         "¿Te gustaría recibir recomendaciones de alojamientos ecológicos u hoteles boutique?"
       ] },
-      { title: planningTitle, questions: [...generalQuestions,
-        "¿Vas a alquilar un vehículo 4x4? ¡Es necesario para acceder a muchos hoteles de montaña y cataratas de la zona!",
-        "¿Quieres que tu viaje coincida con las temporadas de migración de las ballenas jorobadas?",
-        "¿Te gustaría recibir recomendaciones de alojamientos ecológicos u hoteles boutique?"
-      ] }
+      generalPlanning()
     ]
   },
   "drake-bay": {
     title: "Bahía Drake", region: "Costa del Pacífico sur",
-    summary: "Bahía Drake es uno de los destinos más remotos y biodiversos de Costa Rica. Situada en la agreste península de Osa, es una puerta de entrada excepcional a selvas intactas y reservas marinas de aguas cristalinas.",
+    summary: "Bahía Drake se encuentra en la península de Osa. Desde aquí puedes recorrer la selva del Parque Nacional Corcovado o hacer esnórquel en las aguas de la isla del Caño.",
     bestFor: ["Parque Nacional Corcovado (estación Sirena)", "Reserva Biológica Isla del Caño", "Playa San Josecito"],
     sections: [{ title: "Las mejores actividades y experiencias", kind: "tours", items: [
       { name: "Parque Nacional Corcovado (estación Sirena)", description: "Viaja en bote hasta el lugar más biodiverso del planeta para observar tapires, pecaríes, perezosos, coatíes y las cuatro especies de monos presentes en Costa Rica." },
@@ -124,16 +122,16 @@ const destinations: Record<string, DestinationCopy> = {
       { name: "Avistamiento de delfines y ballenas", description: "Contrata una excursión en bote para observar grandes grupos de delfines residentes y ballenas jorobadas migratorias, especialmente de julio a octubre y de diciembre a abril." }
     ] }],
     planningBlocks: [
-      { title: "Para ayudarte a planificar tu viaje a este paraíso remoto, cuéntanos:", questions: [
-        "¿Cómo piensas llegar a Bahía Drake: en bote desde Sierpe o en avión hasta el aeródromo local?",
-        "¿Cuál es tu condición física? Las caminatas en Corcovado pueden ser llanas y sencillas o embarradas y exigentes.",
+      { title: "Tu visita a Bahía Drake", questions: [
+        "¿Cómo llegarás a Bahía Drake? Puedes ir en bote desde Sierpe o volar al aeródromo local.",
+        "¿Qué tipo de caminata prefieres? En Corcovado hay desde senderos llanos hasta tramos exigentes y con barro.",
         "¿Te gustaría recibir recomendaciones de alojamientos ecológicos con todo incluido?"
-      ] }, ...generalPlanning()
+      ] }, generalPlanning()
     ]
   },
   "puerto-jimenez": {
     title: "Puerto Jiménez", region: "Costa del Pacífico sur",
-    summary: "Puerto Jiménez es la localidad más grande de la península de Osa y la principal puerta de entrada al Parque Nacional Corcovado por el sureste. A orillas de las tranquilas aguas del Golfo Dulce, combina a la perfección la aventura en plena selva con una abundante vida marina.",
+    summary: "Puerto Jiménez se asoma a las tranquilas aguas del Golfo Dulce. Desde aquí puedes salir a observar delfines o explorar el Parque Nacional Corcovado por el sector sureste.",
     bestFor: ["Parque Nacional Corcovado (estación La Leona)", "Safaris de avistamiento de delfines y ballenas", "Travesías de varios días por Corcovado"],
     sections: [
       { title: "Una atracción que no te puedes perder", kind: "attractions", items: [
@@ -143,11 +141,11 @@ const destinations: Record<string, DestinationCopy> = {
         { name: "Safaris de avistamiento de delfines y ballenas", description: "Haz una excursión en bote para observar grandes grupos de delfines nariz de botella y delfines giradores residentes, o ballenas jorobadas migratorias de julio a octubre." },
         { name: "Travesías de varios días por Corcovado", description: "Contrata a un guía certificado para caminar desde Puerto Jiménez, pasando por la estación La Leona, hasta la estación Sirena y vivir una experiencia inmersiva con una noche en plena naturaleza." }
       ] }
-    ], planningBlocks: generalPlanning()
+    ], planningBlocks: [generalPlanning()]
   },
   tortuguero: {
     title: "Tortuguero", region: "Caribe norte",
-    summary: "Tortuguero se encuentra en la remota costa del Caribe norte. Esta singular red de canales y densa selva tropical, accesible únicamente en bote o avioneta, ofrece una experiencia de naturaleza incomparable.",
+    summary: "A Tortuguero se llega en bote o avioneta, en la costa del Caribe norte. Al amanecer, recorre en canoa los estrechos canales que atraviesan el bosque tropical.",
     bestFor: ["Canales del Parque Nacional Tortuguero", "Playa Tortuguero", "Pueblo de Tortuguero"],
     sections: [
       { title: "Atracciones que no te puedes perder", kind: "attractions", items: [
@@ -162,11 +160,11 @@ const destinations: Record<string, DestinationCopy> = {
         { name: "Caminatas nocturnas por la selva", description: "Explora los senderos de la selva al anochecer para observar coloridas ranas arborícolas, tucanes dormidos, murciélagos e insectos singulares." },
         { name: "Safaris de observación de aves", description: "Busca algunas de las más de 300 especies de aves que habitan aquí, entre ellas la escasa lapa verde, tucanes, garzas y martines pescadores." }
       ] }
-    ], planningBlocks: generalPlanning()
+    ], planningBlocks: [generalPlanning()]
   },
   "south-caribbean": {
     title: "Caribe Sur", region: "Caribe sur",
-    summary: "La costa del Caribe sur de Costa Rica, que se extiende de Cahuita a Manzanillo, es famosa por su vibrante cultura afrocaribeña, el ambiente relajado al ritmo del reggae, sus espectaculares playas de arena dorada y sus selvas vírgenes. Su atmósfera es completamente distinta a la de la costa del Pacífico.",
+    summary: "Entre Cahuita y Manzanillo, la carretera bordea playas y bosques tropicales. Haz una parada en Puerto Viejo para conocer la cocina y la música afrocaribeñas de la región.",
     bestFor: ["Parque Nacional Cahuita", "Puerto Viejo de Talamanca", "Playa Punta Uva"],
     sections: [
       { title: "Atracciones que no te puedes perder", kind: "attractions", items: [
@@ -187,7 +185,7 @@ const destinations: Record<string, DestinationCopy> = {
         { name: "Paseo en bicicleta por la carretera costera", description: "Alquila una bicicleta de paseo para recorrer la carretera llana y pintoresca que une Puerto Viejo con Manzanillo." },
         { name: "Tour cultural con la comunidad indígena bribri", description: "Visita la comunidad indígena bribri de las montañas cercanas para conocer su historia, las plantas medicinales y su forma de vida tradicional." }
       ] }
-    ], planningBlocks: generalPlanning()
+    ], planningBlocks: [generalPlanning()]
   }
 };
 
@@ -201,32 +199,31 @@ export function createSpanishDictionary(english: Dictionary): Dictionary {
     nav: { home: "Inicio", tours: "Destinos", concierge: "Servicios de concierge", contact: "Contacto", whatsapp: "WhatsApp" },
     hero: {
       eyebrow: "Costa Rica", title: "Vive la esencia de la pura vida.",
-      subtitle: "Imagina despertar con el llamado de los monos aulladores, pasar las tardes bajo imponentes cataratas y terminar el día contemplando cómo el sol se oculta en el horizonte del mar. Costa Rica es mucho más que un destino en el mapa: es un despertar de los sentidos.",
+      subtitle: "Despierta con el llamado de los monos aulladores y pasa la tarde al pie de una catarata. Al caer el sol sobre el Pacífico, date un momento para disfrutar del ritmo pausado de Costa Rica.",
       primary: "Explorar destinos", secondary: "WhatsApp"
     },
     intro: {
-      title: "Conoce nuestro país de forma auténtica y en profundidad.",
-      body: "Esta plataforma está dedicada a ayudarte a conocer nuestro país de forma auténtica y en profundidad. Desde itinerarios de viaje personalizados que te llevan más allá de las rutas habituales hasta consejos sinceros para hacer de este paraíso tropical tu hogar permanente, te damos las claves para emprender tu próxima gran aventura."
+      title: "Costa Rica desde una mirada local",
+      body: "Pasar una semana en la costa y mudarte al país requieren planes distintos. Te ayudamos a elegir adónde ir, cómo aprovechar tu tiempo y qué tener en cuenta si decides quedarte."
     },
     tours: {
       eyebrow: "Destinos de Costa Rica", title: "Explora cada región",
-      body: "Elige un destino para descubrir sus atracciones, tours y experiencias locales. Escríbenos con tus preguntas sobre el viaje y déjanos encargarnos del resto.",
-      cta: "WhatsApp", contact: "Contacto", details: "Explorar destino"
+      body: "Compara ocho destinos, desde los canales de Tortuguero hasta las playas de Guanacaste. En cada guía encontrarás lugares para visitar y actividades para organizar tu viaje.",
+      cta: "WhatsApp", contact: "Enviar correo", details: "Explorar destino"
     },
     parallax: {
-      eyebrow: "¿Necesitas ayuda para planificar tu itinerario?", title: "Responde estas preguntas",
-      body: "Nuestros expertos en Costa Rica crearán las experiencias locales ideales para las vacaciones de tus sueños.", cta: "WhatsApp", contact: "Contacto"
+      eyebrow: "Viajes a medida", title: "¿Qué te gustaría hacer en Costa Rica?",
+      body: "Cuéntanos qué lugares quieres conocer y de cuánto tiempo dispones. Te ayudamos a trazar una ruta que te permita disfrutar de cada parada.", cta: "WhatsApp", contact: "Enviar correo"
     },
     planner: {
-      eyebrow: "Planifica tu viaje", title: "¿Necesitas ayuda para planificar tu itinerario?",
-      body: "Responde estas preguntas y nuestros expertos en Costa Rica crearán las experiencias locales ideales para el viaje de tus sueños.",
-      questions: [...generalQuestions], cta: "WhatsApp", contact: "Contacto"
+      eyebrow: "Planifica tu viaje", ...generalPlanning(),
+      cta: "WhatsApp", contact: "Enviar correo"
     },
     concierge: {
-      title: "Servicios de concierge", subtitle: "Tu nueva etapa en Costa Rica, en buenas manos.",
-      intro: "Mudarte al paraíso no debería sentirse como un salto a lo desconocido. En Costa Rica Travel and Living, transformamos la complejidad de la reubicación internacional y la compra de propiedades en una experiencia fluida y sin estrés. Desde encontrar propiedades exclusivas fuera del mercado hasta orientarte en los trámites legales, la residencia y los detalles de la vida cotidiana, nuestro equipo de concierge es tu apoyo de confianza en el país.",
-      statement: "No solo te ayudamos a encontrar una casa; cuidamos cada detalle de tu nueva vida bajo el sol.",
-      signatureTitle: "Nuestros servicios exclusivos de concierge",
+      title: "Servicios de concierge", subtitle: "Tu mudanza a Costa Rica",
+      intro: "Elegir dónde vivir empieza por imaginar tu día a día. Te ayudamos a comparar zonas, conocer propiedades y contactar con profesionales locales para organizar tu mudanza.",
+      statement: "Desde la primera visita a una propiedad hasta tu llegada a casa, tendrás a quién acudir en Costa Rica.",
+      signatureTitle: "Cómo te ayudamos a instalarte",
       services: [
         {
           image: english.concierge.services[0].image,
@@ -259,12 +256,12 @@ export function createSpanishDictionary(english: Dictionary): Dictionary {
           ]
         }
       ],
-      advantageTitle: "La ventaja de contar con un concierge",
-      advantageBody: "En Costa Rica no existe un sistema centralizado de listados inmobiliarios (MLS). Por eso, el conocimiento local, las redes de contactos y una debida diligencia profesional son los factores más importantes para una transición exitosa. Protegemos tu tiempo, tu patrimonio y tu tranquilidad.",
+      advantageTitle: "Apoyo local para tu mudanza",
+      advantageBody: "En Costa Rica, las propiedades se anuncian en distintas redes. Te ayudamos a comparar opciones y a coordinar las revisiones necesarias antes de tomar una decisión.",
       cta: "Habla con nuestro equipo de concierge"
     },
-    destinationPage: { back: "Volver a destinos", overview: "Descripción general", whatsapp: "WhatsApp", contact: "Contacto", planning: "Planifica tu viaje" },
-    footer: { tagline: "Esta plataforma está dedicada a ayudarte a conocer nuestro país de forma auténtica y en profundidad.", rights: "Todos los derechos reservados." },
+    destinationPage: { back: "Volver a destinos", overview: "Descripción general", whatsapp: "WhatsApp", contact: "Enviar correo", planning: "Planifica tu viaje" },
+    footer: { tagline: "Viajes a medida y apoyo para tu mudanza a Costa Rica.", rights: "Todos los derechos reservados." },
     destinations: english.destinations.map((destination) => {
       const translation = destinations[destination.slug];
       if (!translation) throw new Error(`Missing Spanish destination: ${destination.slug}`);

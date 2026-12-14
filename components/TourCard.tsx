@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Copy } from "@/components/Copy";
 import Link from "next/link";
 import { CONTACT_LINK, Destination, Locale, whatsappLink } from "@/lib/content";
 
@@ -17,14 +18,14 @@ export function TourCard({ locale, destination, cta, contact, details }: TourCar
         src={destination.image}
         alt={`${destination.title} Costa Rica`}
         fill
-        sizes="(max-width: 760px) 92vw, (max-width: 1200px) 45vw, 25vw"
+        sizes="(max-width: 720px) 100vw, (max-width: 1220px) 48vw, 580px"
         className="tour-card-image"
       />
       <div className="tour-card-shade" />
       <div className="tour-card-content">
         <p className="tour-eyebrow">{destination.region}</p>
         <h3><Link href={`/${locale}/destinations/${destination.slug}`}>{destination.title}</Link></h3>
-        <p>{destination.summary}</p>
+        <Copy>{destination.summary}</Copy>
         <div className="tour-tags" aria-label={locale === "es" ? "Lo más destacado del destino" : "Destination highlights"}>
           {destination.bestFor.slice(0, 3).map((tag) => (
             <span key={tag}>{tag}</span>

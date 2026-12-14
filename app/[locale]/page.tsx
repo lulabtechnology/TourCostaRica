@@ -8,7 +8,9 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ParallaxSection } from "@/components/ParallaxSection";
 import { TourCard } from "@/components/TourCard";
-import { CONTACT_LINK, getDictionary, Locale, locales, whatsappLink } from "@/lib/content";
+import { Copy } from "@/components/Copy";
+import { Planning } from "@/components/Planning";
+import { getDictionary, Locale, locales } from "@/lib/content";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -42,7 +44,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section className="intro-section page-shell">
         <div className="intro-copy">
           <h2>{dictionary.intro.title}</h2>
-          <p>{dictionary.intro.body}</p>
+          <Copy>{dictionary.intro.body}</Copy>
         </div>
       </section>
 
@@ -50,7 +52,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="section-heading">
           <p className="eyebrow">{dictionary.tours.eyebrow}</p>
           <h2>{dictionary.tours.title}</h2>
-          <p>{dictionary.tours.body}</p>
+          <Copy>{dictionary.tours.body}</Copy>
         </div>
         <div className="tour-grid">
           {dictionary.destinations.map((destination) => (
@@ -77,28 +79,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <ConciergeSection locale={locale} content={dictionary.concierge} />
 
-      <section className="planner-section page-shell" id="planner">
-        <div className="planner-panel">
-          <div>
-            <p className="eyebrow light">{dictionary.planner.eyebrow}</p>
-            <h2>{dictionary.planner.title}</h2>
-            <p>{dictionary.planner.body}</p>
-          </div>
-          <ul className="planner-questions">
-            {dictionary.planner.questions.map((question) => (
-              <li key={question}>{question}</li>
-            ))}
-          </ul>
-          <div className="cta-actions">
-            <a className="btn btn-primary" href={whatsappLink(locale)} target="_blank" rel="noreferrer">
-              {dictionary.planner.cta}
-            </a>
-            <a className="btn btn-ghost" href={CONTACT_LINK}>
-              {dictionary.planner.contact}
-            </a>
-          </div>
-        </div>
-      </section>
+      <Planning
+        locale={locale}
+        eyebrow={dictionary.planner.eyebrow}
+        blocks={[dictionary.planner]}
+        cta={dictionary.planner.cta}
+        contact={dictionary.planner.contact}
+      />
 
       <Footer locale={locale} tagline={dictionary.footer.tagline} rights={dictionary.footer.rights} />
     </main>

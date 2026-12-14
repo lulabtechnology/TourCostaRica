@@ -27,12 +27,38 @@ const brand = load('lib/brand.ts');
 const cleanMedia = value => Array.isArray(value) ? value.map(cleanMedia)
   : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'image').map(([key, child]) => [key, cleanMedia(child)])) : value;
 
-test('approved content remains byte-for-byte identical apart from media and SEO title', () => {
-  const dictionary = cleanMedia(content.getDictionary('en'));
-  delete dictionary.seo.title;
-  // Captured from the approved content at f96812e before the brand/media update.
-  const digest = crypto.createHash('sha256').update(JSON.stringify(dictionary)).digest('hex');
-  assert.equal(digest, 'e5b8b8fdcef422378549ec19e6764d873f5cac109dfd7474afa2b5c506a9d18c');
+test('both editorial dictionaries match the bilingual revision apart from media and SEO title', () => {
+  // 2026-12-14. Preserve the reviewed texts independently of layout and asset changes.
+  const snapshots = {
+    en: '90142f491283280412f7903f1e37ceb0737b041c965a2094622bcf77e0355b0b',
+    es: '164cafa7f4538edb025ba0328072581b5abadd107c57bfec41edcd34452694ae'
+  };
+  for (const [locale, expected] of Object.entries(snapshots)) {
+    const dictionary = cleanMedia(content.getDictionary(locale));
+    delete dictionary.seo.title;
+    const digest = crypto.createHash('sha256').update(JSON.stringify(dictionary)).digest('hex');
+    assert.equal(digest, expected, locale);
+  }
+});
+
+test('planning headings stay separate from instructions and each question occurs once', () => {
+  for (const locale of ['en', 'es']) {
+    const dictionary = content.getDictionary(locale);
+    for (const blocks of [[dictionary.planner], ...dictionary.destinations.map(d => d.planningBlocks)]) {
+      const questions = blocks.flatMap(block => block.questions);
+      assert.equal(new Set(questions).size, questions.length);
+      assert.equal(questions.length, 3 * blocks.length);
+      assert.match(blocks.at(-1).body, /WhatsApp/);
+      for (const { title } of blocks) {
+        assert.ok(title.length < 60);
+        assert.doesNotMatch(title, /\? |[.!] /);
+      }
+    }
+  }
+  assert.equal(content.CONTACT_LINK, 'mailto:info@costaricatravelandliving.com');
+  for (const phone of content.PHONE_CONTACTS) {
+    assert.equal(phone.label.replace(/\D/g, ''), phone.whatsappNumber);
+  }
 });
 
 test('HTML titles and descriptions identify the individual page even across translations', () => {

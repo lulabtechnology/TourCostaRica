@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { BrandLogo } from "@/components/BrandLogo";
 import { BRAND_NAME } from "@/lib/brand";
@@ -39,6 +40,9 @@ export function Header({ locale, labels, currentSlug, blog, translatedSlug }: He
 
       <div className="header-actions">
         <Link className="mobile-blog" href={`/${locale}/blog`}>Blog</Link>
+        <a className="mobile-email" href={CONTACT_LINK} aria-label={locale === "es" ? "Enviar correo" : "Send an email"}>
+          <Mail size={20} strokeWidth={1.7} aria-hidden="true" />
+        </a>
         <Link className="language-switch" href={languageHref} hrefLang={otherLocale} lang={otherLocale} aria-label={otherLocale === "es" ? "Versión en español" : "English version"}>
           {otherLocale.toUpperCase()}
         </Link>

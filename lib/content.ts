@@ -5,7 +5,7 @@ export const locales = ["en", "es"] as const;
 export type Locale = (typeof locales)[number];
 
 export const WHATSAPP_NUMBER = "50763562486";
-export const CONTACT_EMAIL = "Info@costaricatravelandliving.com";
+export const CONTACT_EMAIL = "info@costaricatravelandliving.com";
 export const CONTACT_LINK = `mailto:${CONTACT_EMAIL}`;
 export const PHONE_CONTACTS = [
   { country: "Costa Rica", label: "+506 7024-7832", whatsappNumber: "50670247832" },
@@ -19,7 +19,7 @@ export type DestinationSection = {
   kind?: "attractions" | "tours" | "beaches";
   items: DestinationItem[];
 };
-export type PlanningBlock = { title: string; questions: string[] };
+export type PlanningBlock = { title: string; body?: string; questions: string[] };
 export type Destination = {
   slug: string;
   title: string;
@@ -92,24 +92,27 @@ const images = {
   southCaribbean: "/images/destination-south-caribbean-photographic.webp"
 };
 
-const generalQuestions = [
-  "How many days will you stay?",
-  "Are you traveling with kids, a partner, or solo?",
-  "What is your preferred budget level (budget, moderate, or luxury)?"
-];
+const generalPlanning = () => ({
+  title: "Let’s plan your itinerary",
+  body: "Share your answers by email or WhatsApp. We’ll suggest a route and local experiences that fit your plans.",
+  questions: [
+    "How many days will you spend in Costa Rica?",
+    "Who will be traveling with you?",
+    "What budget do you have in mind for the trip?"
+  ]
+});
 
 const destinations: Destination[] = [
   {
     slug: "arenal",
     title: "Arenal",
     region: "Northern Costa Rica",
-    summary:
-      "The Arenal Volcano area is the ultimate hub for adventure and relaxation in the northern Costa Rica region. From hiking across old lava fields to soaking in natural thermal rivers, here are the absolute best activities and spots you cannot miss.",
+    summary: "Follow the trails across old lava fields at the foot of Arenal Volcano. After a day in the rainforest, unwind in the hot springs near La Fortuna.",
     image: images.arenal,
     bestFor: ["Arenal Volcano National Park", "Mistico Arenal Hanging Bridges Park", "La Fortuna Waterfall"],
     sections: [
       {
-        title: "Must_visit attractions",
+        title: "Places to visit",
         kind: "attractions",
         items: [
           { name: "Arenal Volcano National Park", description: "Walk the trails through lush rainforests and step onto rugged fields formed by historic lava flows." },
@@ -119,7 +122,7 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Best tours & Experiences",
+        title: "Tours and experiences",
         kind: "tours",
         items: [
           { name: "Natural Hot Springs", description: "Relax your muscles in volcanic thermal waters at premium locations like Tabacón, Baldi, or EcoTermales." },
@@ -130,22 +133,18 @@ const destinations: Destination[] = [
         ]
       }
     ],
-    planningBlocks: [{
-      title: "Need help Planning Your Itinerary? please answer the following Questions And our Costa Rica experts Will organize the perfect Local experiencies for your Dream Costa Rica vacation.",
-      questions: generalQuestions
-    }]
+    planningBlocks: [generalPlanning()]
   },
   {
     slug: "guanacaste",
     title: "Guanacaste",
     region: "North Pacific Coast",
-    summary:
-      "Guanacaste province is located in the north pacific side of Costa Rica, famous for its stunning tropical beaches, sunny weather, diverse wildlife, and rich cultural heritage. Whether you are looking for surf, nature, or luxury relaxation, here are the absolute best spots and activities in the province.",
+    summary: "On Costa Rica’s North Pacific coast, you can surf in Tamarindo or swim in the clear waters of Playa Conchal. Head inland for the volcanic landscapes of Rincón de la Vieja.",
     image: images.guanacaste,
     bestFor: ["Nosara", "Las Catalinas", "Playa Flamingo"],
     sections: [
       {
-        title: "Top rated places to visit in Guanacaste",
+        title: "Places to visit in Guanacaste",
         kind: "attractions",
         items: [
           { name: "Nosara", description: "is a serene, eco-conscious coastal community. Often referred to as the yoga and wellness capital of Central America." },
@@ -157,7 +156,7 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Incredible National Parks & Nature .",
+        title: "National parks and nature reserves",
         kind: "attractions",
         items: [
           { name: "Rincón de la Vieja National Park", description: "Hike active volcanic landscapes featuring bubbling mud pots, sulfur hot springs, and hidden waterfalls." },
@@ -167,7 +166,7 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Best tours & Experiences",
+        title: "Tours and experiences",
         kind: "tours",
         items: [
           { name: "Scuba Diving at Las Catalinas Islands", description: "Swim alongside giant oceanic manta rays, reef sharks, and sea turtles." },
@@ -177,22 +176,18 @@ const destinations: Destination[] = [
         ]
       }
     ],
-    planningBlocks: [{
-      title: "Need help Planning Your Itinerary? please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
-      questions: generalQuestions
-    }]
+    planningBlocks: [generalPlanning()]
   },
   {
     slug: "manuel-antonio",
     title: "Manuel Antonio",
     region: "Central Pacific Coast",
-    summary:
-      "Manuel Antonio is the perfect combination of a lush tropical rainforest and pristine Pacific beaches. It is one of Costa Rica's most popular destinations because it offers incredible wildlife sightings right next to the ocean.",
+    summary: "In Manuel Antonio, rainforest trails lead straight to the Pacific. Look for monkeys and sloths in the canopy on your way to the beach.",
     image: images.manuelAntonio,
     bestFor: ["Manuel Antonio National Park", "Manuel Antonio Beach", "Espadilla Beach"],
     sections: [
       {
-        title: "Must-Visit Attractions",
+        title: "Places to visit",
         kind: "attractions",
         items: [
           { name: "Manuel Antonio National Park", description: "Walk the scenic trails to see sloths, iguanas, and three different species of monkeys in their natural habitat." },
@@ -203,7 +198,7 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Best Activities & Experiences",
+        title: "Activities and experiences",
         kind: "tours",
         items: [
           { name: "Catamaran Wildlife Cruise", description: "Sail along the coast to look for dolphins, humpback whales (in season), and enjoy snorkeling near coral reefs." },
@@ -213,22 +208,18 @@ const destinations: Destination[] = [
         ]
       }
     ],
-    planningBlocks: [{
-      title: "Need help Planning Your Itinerary? Please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
-      questions: generalQuestions
-    }]
+    planningBlocks: [generalPlanning()]
   },
   {
     slug: "uvita",
     title: "Uvita",
     region: "South Pacific Coast",
-    summary:
-      "Uvita is a stunning eco-adventure destination located on Costa Rica’s South Pacific coast. Famous for its rugged coastline, rich marine life, and lush mountains meeting the sea, it offers a more laid-back vibe than other beach towns.",
+    summary: "At low tide, a sandbar shaped like a whale’s tail emerges off Uvita. Visit Marino Ballena National Park or spend an afternoon exploring the nearby waterfalls.",
     image: images.uvita,
     bestFor: ["Marino Ballena National Park", "Uvita Waterfall", "Playa Hermosa"],
     sections: [
       {
-        title: "Must-Visit Attractions",
+        title: "Places to visit",
         kind: "attractions",
         items: [
           { name: "Marino Ballena National Park", description: "Walk along the famous \"Whale Tail\" (Tombolo), a unique sandbar formation shaped exactly like a whale's tail." },
@@ -238,7 +229,7 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Best Activities & Experiences",
+        title: "Activities and experiences",
         kind: "tours",
         items: [
           { name: "Whale Watching Tours", description: "Board a boat during the two annual seasons (January–March and July–October) to see migrating Humpback whales." },
@@ -250,34 +241,25 @@ const destinations: Destination[] = [
     ],
     planningBlocks: [
       {
-        title: "To help you map out your time in Uvita, let me know:",
+        title: "Your stay in Uvita",
         questions: [
-          "Will you be renting a 4x4 vehicle? (Many mountain hotels and waterfalls here require one!)",
-          "Do you want to align your trip with the Humpback whale migration seasons?",
+          "Will you be renting a 4x4? Some mountain lodges and waterfalls require one for access.",
+          "Would you like to visit during humpback whale season?",
           "Are you looking for eco-lodge or boutique hotel recommendations?"
         ]
       },
-      {
-        title: "Need help Planning Your Itinerary? Please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
-        questions: [
-          ...generalQuestions,
-          "Will you be renting a 4x4 vehicle? (Many mountain hotels and waterfalls here require one!)",
-          "Do you want to align your trip with the Humpback whale migration seasons?",
-          "Are you looking for eco-lodge or boutique hotel recommendations?"
-        ]
-      }
+      generalPlanning()
     ]
   },
   {
     slug: "drake-bay",
     title: "Drake Bay",
-    region: "South pacific coast",
-    summary:
-      "Drake Bay is one of Costa Rica’s most remote and biodiverse destinations. Located on the rugged Osa Peninsula, it serves as the ultimate gateway to untouched rainforests and pristine marine reserves.",
+    region: "South Pacific Coast",
+    summary: "Drake Bay sits on the remote Osa Peninsula. From here, explore the rainforest of Corcovado National Park or snorkel in the waters around Caño Island.",
     image: images.drakeBay,
     bestFor: ["Corcovado National Park (Sirena Station)", "Caño Island Biological Reserve", "Playa San Josecito"],
     sections: [{
-      title: "Best Activities & Experiences",
+      title: "Activities and experiences",
       kind: "tours",
       items: [
         { name: "Corcovado National Park (Sirena Station)", description: "Take a boat to the most biodiverse place on Earth to spot tapirs, peccaries, sloths, coatis, and all four Costa Rican monkey species." },
@@ -291,35 +273,31 @@ const destinations: Destination[] = [
     }],
     planningBlocks: [
       {
-        title: "To help you plan your journey to this remote paradise, let me know:",
+        title: "Your visit to Drake Bay",
         questions: [
-          "How do you plan to get to Drake Bay? (Taking the boat from Sierpe or flying into the local airstrip?)",
-          "What is your fitness level? (Corcovado hikes can range from flat and easy to muddy and strenuous.)",
-          "Are you looking for all-inclusive eco-lodge recommendations?"
+          "How will you get to Drake Bay? You can take a boat from Sierpe or fly into the local airstrip.",
+          "What kind of hike would you enjoy? Trails in Corcovado range from flat paths to demanding, muddy stretches.",
+          "Would you like recommendations for all-inclusive eco-lodges?"
         ]
       },
-      {
-        title: "Need help Planning Your Itinerary? Please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
-        questions: generalQuestions
-      }
+      generalPlanning()
     ]
   },
   {
     slug: "puerto-jimenez",
     title: "Puerto Jiménez",
     region: "South Pacific Coast",
-    summary:
-      "Puerto Jiménez is the largest town on the Osa Peninsula and the primary southeastern gateway to Corcovado National Park. Located right on the calm waters of the Golfo Dulce, it perfectly balances wild jungle adventures with rich marine life.",
+    summary: "Puerto Jiménez overlooks the sheltered waters of Golfo Dulce. It’s a base for dolphin watching and hikes into Corcovado National Park from the southeast.",
     image: images.puertoJimenez,
     bestFor: ["Corcovado National Park (La Leona Station)", "Dolphin and Whale Watching Safaris", "Corcovado Multi-Day Trekking"],
     sections: [
       {
-        title: "Must-Visit Attraction",
+        title: "Where to go",
         kind: "attractions",
         items: [{ name: "Corcovado National Park (La Leona Station)", description: "Start a rugged, world-class coastal hike into the rainforest to spot scarlet macaws, anteaters, tapirs, and monkeys." }]
       },
       {
-        title: "Best Activities & Experiences",
+        title: "Activities and experiences",
         kind: "tours",
         items: [
           { name: "Dolphin and Whale Watching Safaris", description: "Take a boat tour to see large resident pods of Bottlenose and Spinner dolphins, or migrating Humpback whales (July–October)." },
@@ -327,22 +305,18 @@ const destinations: Destination[] = [
         ]
       }
     ],
-    planningBlocks: [{
-      title: "Need help Planning Your Itinerary? Please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
-      questions: generalQuestions
-    }]
+    planningBlocks: [generalPlanning()]
   },
   {
     slug: "tortuguero",
     title: "Tortuguero",
-    region: "North Caribean",
-    summary:
-      "Tortuguero, is located on the remote northern Caribbean coast, this unique network of water canals and dense rainforest is accessible only by boat or small plane, offering an unparalleled wilderness experience.",
+    region: "Northern Caribbean Coast",
+    summary: "Arrive by boat or small plane on Costa Rica’s northern Caribbean coast. In Tortuguero, a morning paddle takes you through narrow canals lined with rainforest.",
     image: images.tortuguero,
     bestFor: ["Tortuguero National Park Canals", "Tortuguero Beach", "Tortuguero Village"],
     sections: [
       {
-        title: "Must- visit attractions",
+        title: "Places to visit",
         kind: "attractions",
         items: [
           { name: "Tortuguero National Park Canals", description: "Navigate a vast labyrinth of natural freshwater canals and lagoons teeming with river wildlife." },
@@ -352,7 +326,7 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Best Activities & Experiences",
+        title: "Activities and experiences",
         kind: "tours",
         items: [
           { name: "Early Morning Canoe or Kayak Tour", description: "Glide silently through the narrow canal channels with a guide to spot sloths, caimans, river otters, iguanas, and three species of monkeys." },
@@ -362,22 +336,18 @@ const destinations: Destination[] = [
         ]
       }
     ],
-    planningBlocks: [{
-      title: "Need help Planning Your Itinerary? Please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
-      questions: generalQuestions
-    }]
+    planningBlocks: [generalPlanning()]
   },
   {
     slug: "south-caribbean",
     title: "South Caribbean",
-    region: "South  Caribean",
-    summary:
-      "The South Caribbean coast of Costa Rica (running from Cahuita down to Manzanillo) is famous for its vibrant Afro-Caribbean culture, laid-back reggae vibes, stunning golden-sand beaches, and wild rainforests. It offers a completely different atmosphere compared to the Pacific coast.",
+    region: "Southern Caribbean Coast",
+    summary: "Between Cahuita and Manzanillo, the coastal road winds past beaches and rainforest. Stop in Puerto Viejo to discover the region’s Afro-Caribbean cooking and music.",
     image: images.southCaribbean,
     bestFor: ["Cahuita National Park", "Puerto Viejo de Talamanca", "Playa Punta Uva"],
     sections: [
       {
-        title: "Must-Visit Attractions",
+        title: "Places to visit",
         kind: "attractions",
         items: [
           { name: "Cahuita National Park", description: "Hike a beautiful, flat coastal trail where the rainforest meets a protected white-sand beach, perfect for spotting sloths, monkeys, and raccoons." },
@@ -387,7 +357,7 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Best Beaches & Coastal Spots",
+        title: "Beaches and coastal highlights",
         kind: "beaches",
         items: [
           { name: "Playa Cocles", description: "A beautiful, popular golden-sand beach located just south of Puerto Viejo, famous for surfing, beach volleyball, and its iconic tiny offshore island." },
@@ -397,26 +367,23 @@ const destinations: Destination[] = [
         ]
       },
       {
-        title: "Best Activities & Experiences",
+        title: "Activities and experiences",
         kind: "tours",
         items: [
           { name: "Caribbean Food & Chocolate Tours", description: "Taste traditional Afro-Caribbean dishes like \"rice and beans\" cooked in coconut oil, and tour organic cacao farms to make your own chocolate." },
           { name: "Snorkeling the Coral Reefs", description: "Take a boat tour in Cahuita National Park to snorkel inside one of Costa Rica's largest and healthiest coral reef systems." },
-          { name: "Biking  the Coastal Road", description: "Rent a beach cruiser bicycle to ride the flat, scenic road connecting Puerto Viejo all the way down to Manzanillo." },
+          { name: "Biking the Coastal Road", description: "Rent a beach cruiser bicycle to ride the flat, scenic road connecting Puerto Viejo all the way down to Manzanillo." },
           { name: "Indigenous Bribri Cultural Tour", description: "Visit the nearby Bribri indigenous community in the mountains to learn about their history, medicinal plants, and traditional lifestyle." }
         ]
       }
     ],
-    planningBlocks: [{
-      title: "Need help Planning Your Itinerary? Please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
-      questions: generalQuestions
-    }]
+    planningBlocks: [generalPlanning()]
   }
 ];
 
 const conciergeServices: ConciergeService[] = [
   {
-    title: "1. Bespoke Real Estate Sourcing & Acquisition",
+    title: "1. Finding and buying a home",
     description: "Navigating Costa Rica’s real estate market requires deep local roots and sharp industry insight. We act exclusively as your buyer’s agent, filtering the market to present only properties that align perfectly with your investment goals and lifestyle preferences.",
     image: "/images/concierge-real-estate.webp",
     items: [
@@ -426,7 +393,7 @@ const conciergeServices: ConciergeService[] = [
     ]
   },
   {
-    title: "2. Comprehensive Relocation & Residency Logistics",
+    title: "2. Relocation and residency support",
     description: "The paperwork and logistics of moving across borders can be overwhelming. Our relocation concierge streamlines the entire transition, managing the heavy lifting so you can focus on the excitement of your move.",
     image: "/images/concierge-relocation.webp",
     items: [
@@ -436,7 +403,7 @@ const conciergeServices: ConciergeService[] = [
     ]
   },
   {
-    title: "3. Pura Vida Lifestyle Integration",
+    title: "3. Settling into your community",
     description: "Settling into a new community involves dozens of moving parts. We handle the local details to ensure your household is fully operational from day one.",
     image: "/images/concierge-lifestyle.webp",
     items: [
@@ -463,57 +430,55 @@ const englishDictionary: Dictionary = {
   hero: {
     eyebrow: "Costa Rica",
     title: "Live the Pura Vida Vibe.",
-    subtitle: "Imagine waking up to the call of howler monkeys, spending your afternoons under roaring waterfalls, and ending the day watching the sunset dip below the ocean horizon. Costa Rica isn't just a destination on a map; it’s an awakening of the senses.",
-    primary: "Explore Destinations",
+    subtitle: "Wake to the calls of howler monkeys and spend the afternoon beneath a waterfall. As the sun sets over the Pacific, take a moment to enjoy the slower pace of life in Costa Rica.",
+    primary: "Explore destinations",
     secondary: "WhatsApp"
   },
   intro: {
-    title: "Experience our country deeply and authentically.",
-    body: "This platform is dedicated to helping you experience our country deeply and authentically. From personalized travel itineraries that take you off the beaten path to honest insights about making this tropical paradise your permanent home, we provide the blueprints for your next great journey."
+    title: "A local perspective on Costa Rica",
+    body: "A week on the coast and a move abroad call for different kinds of planning. We help you choose where to go, how to spend your time and what to consider if you decide to stay."
   },
   tours: {
     eyebrow: "Costa Rica destinations",
     title: "Explore by region",
-    body: "Choose a destination to see its attractions, tours, and local experiences. Feel free to write to us with your planning questions and let us take care of the rest for you!",
+    body: "Compare eight destinations, from the canals of Tortuguero to the beaches of Guanacaste. Each guide highlights places to visit and experiences to plan around.",
     cta: "WhatsApp",
-    contact: "Contact",
+    contact: "Email us",
     details: "Explore destination"
   },
   parallax: {
-    eyebrow: "Need help Planning Your Itinerary?",
-    title: "Please answer the following Questions",
-    body: "Our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica vacation.",
+    eyebrow: "Personalized travel planning",
+    title: "What would you love to do in Costa Rica?",
+    body: "Tell us about the places on your list and how much time you have. We’ll help you choose a route that leaves room to enjoy each stop.",
     cta: "WhatsApp",
-    contact: "Contact"
+    contact: "Email us"
   },
   planner: {
-    eyebrow: "Planning Questions",
-    title: "Need help Planning Your Itinerary?",
-    body: "Please answer the following Questions And our Costa Rica experts Will create the perfect Local experiencies for your Dream Costa Rica trip.",
-    questions: generalQuestions,
+    eyebrow: "Trip planning",
+    ...generalPlanning(),
     cta: "WhatsApp",
-    contact: "Contact"
+    contact: "Email us"
   },
   concierge: {
-    title: "Concierge Services",
-    subtitle: "Your Costa Rica Transition, Mastered.",
-    intro: "Moving to paradise shouldn't feel like a leap into the unknown. At Costa Rica travel and living, we transform the complexities of international relocation and real estate acquisition into a seamless, stress-free journey. From sourcing off-market luxury estates to navigating local legalities, residency, and lifestyle logistics, our dedicated concierge team acts as your trusted boots on the ground.",
-    statement: "We don't just help you find a house; we curate your new life under the sun.",
-    signatureTitle: "Our Signature Concierge Services",
+    title: "Concierge services",
+    subtitle: "Moving to Costa Rica",
+    intro: "Choosing a home starts with understanding what daily life will look like. We help you compare neighborhoods, explore properties and connect with local professionals for your move.",
+    statement: "From your first property visit to your first day at home, you’ll have a local point of contact.",
+    signatureTitle: "How we can help you settle in",
     services: conciergeServices,
-    advantageTitle: "The Concierge Advantage",
-    advantageBody: "In Costa Rica, there is no centralized Multiple Listing Service (MLS). This makes local expertise, personal networks, and professional due diligence the single most critical factor in a successful transition. We protect your time, your capital, and your peace of mind.",
+    advantageTitle: "Local guidance for your move",
+    advantageBody: "In Costa Rica, property listings are spread across multiple networks. We help you compare options and coordinate the checks you need before making a decision.",
     cta: "Speak with our concierge"
   },
   destinationPage: {
     back: "Back to Destinations",
     overview: "Overview",
     whatsapp: "WhatsApp",
-    contact: "Contact",
-    planning: "Planning Questions"
+    contact: "Email us",
+    planning: "Trip planning"
   },
   footer: {
-    tagline: "This platform is dedicated to helping you experience our country deeply and authentically.",
+    tagline: "Personalized travel planning and relocation support in Costa Rica.",
     rights: "All rights reserved."
   },
   destinations

@@ -1,5 +1,6 @@
 "use client";
 
+import { Copy } from "@/components/Copy";
 import { CSSProperties, useEffect, useRef } from "react";
 import { CONTACT_LINK, Locale, whatsappLink } from "@/lib/content";
 
@@ -69,12 +70,12 @@ export function ParallaxSection({ locale, eyebrow, title, body, cta, contact }: 
   }, []);
 
   return (
-    <section className="parallax-section" ref={sectionRef} style={style}>
+    <section id="itinerary" className="parallax-section" ref={sectionRef} style={style}>
       <div className="parallax-mobile-media" ref={mobileMediaRef} aria-hidden="true" />
       <div className="page-shell parallax-content">
         <p className="eyebrow light">{eyebrow}</p>
         <h2>{title}</h2>
-        <p>{body}</p>
+        <Copy>{body}</Copy>
         <div className="cta-actions">
           <a className="btn btn-primary" href={whatsappLink(locale)} target="_blank" rel="noreferrer">
             {cta}

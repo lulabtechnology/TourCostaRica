@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BRAND_NAME } from "@/lib/brand";
 import { getDictionary, type Locale } from "@/lib/content";
 import { type Article, type Summary, articlePath, blogCopy, shortDate, storiesIn } from "@/lib/blog";
+import { Copy } from "@/components/Copy";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 
@@ -12,10 +13,10 @@ function Stories({ locale, posts, title }: { locale: Locale; posts: Summary[]; t
     <h2>{title}</h2>
     <div className="story-grid">{posts.map(post =>
       <Link key={post.version} href={articlePath(post)} className="story-card" lang={post.locale}>
-        <div><img loading="lazy" src={post.cover || post.images[0] || fallback} alt={post.coverAlt || ""} /></div>
+        <div className="story-cover"><img loading="lazy" src={post.cover || post.images[0] || fallback} alt={post.coverAlt || ""} /></div>
         <small>{post.locale.toUpperCase()} &nbsp; / &nbsp; {shortDate(post.published!, locale)} &nbsp; · &nbsp; {post.minutes} {blogCopy[locale].read}</small>
         <h3>{post.title} <span aria-hidden="true">↗</span></h3>
-        {post.excerpt && <p>{post.excerpt}</p>}
+        {post.excerpt && <Copy>{post.excerpt}</Copy>}
       </Link>
     )}</div>
   </section>;
@@ -35,7 +36,7 @@ export function JournalIndex({ locale, posts }: {locale: Locale; posts: Summary[
         <div className="page-shell">
           <p className="eyebrow light">Blog</p>
           <h1>{copy.title}</h1>
-          <p className="journal-lead">{copy.intro}</p>
+          <Copy className="journal-lead">{copy.intro}</Copy>
         </div>
       </section>
       <Stories posts={storiesIn(posts, locale)} locale={locale} title={copy.stories} />
@@ -76,7 +77,7 @@ export function JournalArticle({ post, related = [], translatedSlug }: {post: Ar
           </div>
         </header>
         <div className="reading-width">
-          {post.excerpt && <p className="article-deck">{post.excerpt}</p>}
+          {post.excerpt && <Copy className="article-deck">{post.excerpt}</Copy>}
           <div className="article-body" dangerouslySetInnerHTML={{ __html: post.html }} />
           <Link className="article-return" href={`/${locale}/blog`}>← {copy.back}</Link>
         </div>

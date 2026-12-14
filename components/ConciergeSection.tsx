@@ -1,3 +1,4 @@
+import { Copy } from "@/components/Copy";
 import Image from "next/image";
 import { CONTACT_LINK, Dictionary, Locale } from "@/lib/content";
 
@@ -15,7 +16,7 @@ export function ConciergeSection({ locale, content }: ConciergeSectionProps) {
           <h2>{content.subtitle}</h2>
         </div>
         <div className="concierge-intro-copy">
-          <p>{content.intro}</p>
+          <Copy>{content.intro}</Copy>
           <p className="concierge-statement">{content.statement}</p>
         </div>
       </div>
@@ -38,12 +39,16 @@ export function ConciergeSection({ locale, content }: ConciergeSectionProps) {
               />
             </div>
             <div className="concierge-service-copy">
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
+              <h3>
+                <span className="service-number">{service.title.split(" ")[0]}</span>{" "}
+                {service.title.slice(service.title.indexOf(" ") + 1)}
+              </h3>
+              <Copy>{service.description}</Copy>
               <ul className="concierge-list">
                 {service.items.map((item) => (
                   <li key={item.name}>
-                    <strong>{item.name}:</strong> {item.description}
+                    <strong>{item.name}:</strong>{" "}
+                    <Copy>{item.description}</Copy>
                   </li>
                 ))}
               </ul>
@@ -57,7 +62,7 @@ export function ConciergeSection({ locale, content }: ConciergeSectionProps) {
             <h2>{content.advantageTitle}</h2>
           </div>
           <div>
-            <p>{content.advantageBody}</p>
+            <Copy>{content.advantageBody}</Copy>
             <a className="btn btn-primary" href={CONTACT_LINK}>
               {content.cta}
             </a>

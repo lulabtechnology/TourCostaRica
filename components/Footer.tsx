@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BRAND_NAME } from "@/lib/brand";
-import { Locale, PHONE_CONTACTS, whatsappLink } from "@/lib/content";
+import { CONTACT_EMAIL, CONTACT_LINK, Locale, PHONE_CONTACTS, whatsappLink } from "@/lib/content";
 
 type FooterProps = {
   locale: Locale;
@@ -26,6 +26,8 @@ export function Footer({ locale, tagline, rights }: FooterProps) {
               </a>
             ))}
           </div>
+          <span className="email-label">{locale === "es" ? "Correo electrónico" : "Email"}</span>
+          <a className="footer-email" href={CONTACT_LINK}>{CONTACT_EMAIL}</a>
         </div>
       </div>
       <div className="page-shell footer-bottom">
